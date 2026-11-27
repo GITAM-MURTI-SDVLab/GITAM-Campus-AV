@@ -1,0 +1,27 @@
+# APPROXIMATE / LEGACY VEHICLE REFERENCE TRANSFORMS (Session 2025_09_14 — Rig v1)
+# WARNING: These transforms are archived from the buggy's onboard ROS configuration
+# prior to full cross-sensor extrinsic calibration. They are NOT precision-calibrated
+# for tight multi-sensor fusion. Recalibration is recommended before tightly coupled
+# LiDAR-Camera-IMU fusion.
+status: "approximate_legacy_unverified"
+session: "2025_09_14"
+rig_version: "rig_v1_alt_cam"
+
+notes:
+  - "During 2025_09_14 (Day 1), the RealSense D435i was mounted at an alternate position on the vehicle (NOT stacked on top of the Velodyne VLP-16 as in 2026_01_14)."
+  - "The chassis IMU (/imu/data, frame_id='imu_link') is mounted at the vehicle base."
+  - "Two SICK LiDARs (/frontLeft/cloud, /frontRight/cloud) are mounted on the front bumper rail."
+  - "No /tf or /tf_static topics were recorded in the 2025_09_14 bags."
+
+legacy_vehicle_config:
+  base_link_to_velodyne:
+    source: "vehicleBuggy/AGC_ws/src/Sensors/ros-tf2_dynamic-master/cfg/base_link_to_velodyne.yaml"
+    translation_m: {x: 0.0, y: 0.0, z: 1.97}
+    rpy_rad: {roll: 0.0, pitch: 0.0872, yaw: 0.1256637061436}
+  fast_lio_lidar_imu_extrinsic:
+    source: "vehicleBuggy/SLAM/src/FAST_LIO/config/velodyne.yaml"
+    extrinsic_T_m: [0.030793, -0.397200, 0.172344]
+    extrinsic_R:
+      - [0.997421, 0.070625, 0.012809]
+      - [0.071714, -0.988010, -0.136723]
+      - [-0.002999, -0.137289, 0.990526]

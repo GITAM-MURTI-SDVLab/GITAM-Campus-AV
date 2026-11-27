@@ -1,0 +1,40 @@
+# Exact /tf_static Transforms Recorded in 2026_01_14 Bags (Intel RealSense D435i Internal Tree)
+session: "2026_01_14"
+source_topic: "/tf_static"
+transforms:
+  - parent_frame: "camera_link"
+    child_frame: "camera_depth_frame"
+    translation: {x: 0.0, y: 0.0, z: 0.0}
+    rotation_xyzw: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}
+  - parent_frame: "camera_depth_frame"
+    child_frame: "camera_depth_optical_frame"
+    translation: {x: 0.0, y: 0.0, z: 0.0}
+    rotation_xyzw: {x: -0.5, y: 0.5, z: -0.5, w: 0.5}
+  - parent_frame: "camera_link"
+    child_frame: "camera_color_frame"
+    translation: {x: -0.000360, y: 0.014909, z: 0.000016}
+    rotation_xyzw: {x: 0.010062, y: 0.001429, z: -0.000774, w: 0.999948}
+  - parent_frame: "camera_aligned_depth_to_color_frame"
+    child_frame: "camera_color_optical_frame"
+    translation: {x: 0.0, y: 0.0, z: 0.0}
+    rotation_xyzw: {x: -0.5, y: 0.5, z: -0.5, w: 0.5}
+  - parent_frame: "camera_link"
+    child_frame: "camera_aligned_depth_to_color_frame"
+    translation: {x: -0.000360, y: 0.014909, z: 0.000016}
+    rotation_xyzw: {x: 0.010062, y: 0.001429, z: -0.000774, w: 0.999948}
+  - parent_frame: "camera_link"
+    child_frame: "camera_gyro_frame"
+    translation: {x: -0.011740, y: -0.005520, z: 0.005100}
+    rotation_xyzw: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}
+  - parent_frame: "camera_gyro_frame"
+    child_frame: "camera_gyro_optical_frame"
+    translation: {x: 0.0, y: 0.0, z: 0.0}
+    rotation_xyzw: {x: -0.5, y: 0.5, z: -0.5, w: 0.5}
+  - parent_frame: "camera_link"
+    child_frame: "camera_accel_frame"
+    translation: {x: -0.011740, y: -0.005520, z: 0.005100}
+    rotation_xyzw: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}
+  - parent_frame: "camera_accel_frame"
+    child_frame: "camera_accel_optical_frame"
+    translation: {x: 0.0, y: 0.0, z: 0.0}
+    rotation_xyzw: {x: -0.5, y: 0.5, z: -0.5, w: 0.5}

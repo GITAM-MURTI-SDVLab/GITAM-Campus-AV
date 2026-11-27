@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GITAM Campus Dataset — C11 Explorer & Topic Export API</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:16px 24px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; background:var(--card); }
+  header h1 { margin:0; font-size:18px; }
+  .badge { font-size:12px; padding:3px 8px; border-radius:999px; background:#1f6feb33; color:var(--accent); border:1px solid #1f6feb66; }
+  .layout { display:grid; grid-template-columns:320px 1fr; min-height:calc(100vh - 57px); }
+  aside { border-right:1px solid var(--border); padding:16px; overflow:auto; }
+  main { padding:20px; overflow:auto; }
+  .cat-bar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .btn { background:var(--card); color:var(--fg); border:1px solid var(--border); border-radius:6px; padding:6px 10px; cursor:pointer; font-size:12px; }
+  .btn:hover, .btn.active { border-color:var(--accent); color:var(--accent); }
+  .drive { padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; cursor:pointer; background:var(--card); }
+  .drive:hover, .drive.active { border-color:var(--accent); }
+  .drive .title { font-weight:600; font-size:13px; word-break:break-all; }
+  .drive .meta { font-size:11px; color:var(--muted); margin-top:4px; display:flex; gap:8px; flex-wrap:wrap; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; max-height:360px; font-size:12px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0; }
+  input, select { background:var(--card); color:var(--fg); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-size:12px; }
+  .preview-img { max-width:320px; border-radius:8px; border:1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <h1>GITAM Campus Dataset Explorer</h1>
+  <span class="badge">Pure C11 API · Zero ROS Dep</span>
+</header>
+<div class="layout">
+  <aside>
+    <div class="cat-bar" id="cats"></div>
+    <div id="drives">Loading sequences...</div>
+  </aside>
+  <main id="detail">
+    <p style="color:var(--muted)">Select a drive sequence on the left to inspect topics, preview frames, and export data.</p>
+  </main>
+</div>
+<script>
+let allDrives = [], curDrive = null, curCat = '';
+async function init() {
+  const cRes = await fetch('/api/categories').then(r=>r.json());
+  const bar = document.getElementById('cats');
+  bar.innerHTML = `<button class="btn active" onclick="filterCat('')">All</button>` +
+    (cRes.categories||[]).map(c=>`<button class="btn" onclick="filterCat('${c.name}')">${c.name} (${c.drive_count})</button>`).join('');
+  await loadDrives();
+}
+async function filterCat(cat) {
+  curCat = cat;
+  document.querySelectorAll('#cats .btn').forEach(b=>b.classList.toggle('active', (cat===''&&b.textContent==='All')||b.textContent.startsWith(cat+' ')));
+  await loadDrives();
+}
+async function loadDrives() {
+  const q = curCat ? `?category=${encodeURIComponent(curCat)}` : '';
+  const res = await fetch('/api/sequences' + q).then(r=>r.json());
+  allDrives = res.drives || [];
+  document.getElementById('drives').innerHTML = allDrives.map(d=>`
+    <div class="drive ${curDrive&&curDrive.drive_id===d.drive_id?'active':''}" onclick="selectDrive('${d.drive_id}')">
+      <div class="title">${d.drive_id}</div>
+      <div class="meta">
+        <span>${d.session}</span><span>${d.category}</span>
+        <span>${d.has_gnss_gt?'RTK-GNSS':'No GNSS'}</span>
+      </div>
+    </div>`).join('') || '<p style="color:var(--muted)">No sequences found.</p>';
+}
+async function selectDrive(id) {
+  curDrive = allDrives.find(d=>d.drive_id===id);
+  loadDrives();
+  const [info, topics] = await Promise.all([
+    fetch(`/api/sequences/${encodeURIComponent(id)}`).then(r=>r.json()),
+    fetch(`/api/sequences/${encodeURIComponent(id)}/topics`).then(r=>r.json())
+  ]);
+  const trows = (topics.topics||[]).map(t=>`
+    <tr>
+      <td><code>${t.name}</code></td>
+      <td>${t.type}</td>
+      <td>${t.count}</td>
+      <td>${t.hz ? t.hz.toFixed(1)+' Hz' : '—'}</td>
+      <td>
+        <button class="btn" onclick="inspectTopic('${t.name}')">Inspect</button>
+        <a class="btn" style="text-decoration:none" href="/api/sequences/${encodeURIComponent(id)}/export?topic=${encodeURIComponent(t.name)}&format=csv&limit=1000">CSV</a>
+        <a class="btn" style="text-decoration:none" href="/api/sequences/${encodeURIComponent(id)}/export?topic=${encodeURIComponent(t.name)}&format=json&limit=200">JSON</a>
+      </td>
+    </tr>`).join('');
+  document.getElementById('detail').innerHTML = `
+    <h2 style="margin-top:0">${info.drive_id}</h2>
+    <p style="color:var(--muted);font-size:13px">Session: <b>${info.session}</b> · Category: <b>${info.category}</b> · Rig: <b>${info.rig_version}</b> · Source: <b>${topics.format||topics.source}</b></p>
+    ${info.extracted_path ? `
+    <div class="row">
+      <label>Frame Preview # <input id="fidx" type="number" value="0" min="0" style="width:80px" onchange="updateFrame()"/></label>
+      <button class="btn" onclick="updateFrame()">Load Frame</button>
+    </div>
+    <div class="row">
+      <img id="img-rgb" class="preview-img" src="/api/sequences/${encodeURIComponent(id)}/frame/0?modality=rgb" alt="RGB" onerror="this.style.display='none'" />
+      <img id="img-depth" class="preview-img" src="/api/sequences/${encodeURIComponent(id)}/frame/0?modality=depth" alt="Depth" onerror="this.style.display='none'" />
+    </div>` : ''}
+    <h3>Topics (${(topics.topics||[]).length})</h3>
+    <table><thead><tr><th>Topic</th><th>Type</th><th>Messages</th><th>Rate</th><th>Actions</th></tr></thead><tbody>${trows}</tbody></table>
+    <h3>Topic Sample Viewer</h3>
+    <pre id="msg-out">Click "Inspect" on any topic above to view decoded JSON messages.</pre>
+  `;
+}
+function updateFrame() {
+  const idx = document.getElementById('fidx').value || 0;
+  const id = encodeURIComponent(curDrive.drive_id);
+  const rgb = document.getElementById('img-rgb'), dep = document.getElementById('img-depth');
+  rgb.style.display = ''; dep.style.display = '';
+  rgb.src = `/api/sequences/${id}/frame/${idx}?modality=rgb`;
+  dep.src = `/api/sequences/${id}/frame/${idx}?modality=depth`;
+}
+async function inspectTopic(topic) {
+  const id = encodeURIComponent(curDrive.drive_id);
+  document.getElementById('msg-out').textContent = 'Loading...';
+  const res = await fetch(`/api/sequences/${id}/messages?topic=${encodeURIComponent(topic)}&offset=0&limit=10`).then(r=>r.json());
+  document.getElementById('msg-out').textContent = JSON.stringify(res, null, 2);
+}
+init();
+</script>
+</body>
+</html>

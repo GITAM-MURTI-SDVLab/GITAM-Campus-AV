@@ -1,0 +1,47 @@
+# Intel RealSense D435i Camera Intrinsics (Verified directly from /camera/*/camera_info)
+# Session: 2025_09_14 (Rig v1 — alternate camera mount, no GNSS)
+sensor: Intel RealSense D435i
+session: "2025_09_14"
+rig_version: "rig_v1_alt_cam"
+frame_rate_hz: 15.0
+
+color:
+  frame_id: "camera_color_optical_frame"
+  width: 640
+  height: 480
+  encoding: "rgb8"
+  distortion_model: "plumb_bob"
+  D: [0.0, 0.0, 0.0, 0.0, 0.0]
+  K:
+    - [606.2239990234375, 0.0, 313.1816101074219]
+    - [0.0, 605.9651489257812, 253.406494140625]
+    - [0.0, 0.0, 1.0]
+  R:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  P:
+    - [606.2239990234375, 0.0, 313.1816101074219, 0.0]
+    - [0.0, 605.9651489257812, 253.406494140625, 0.0]
+    - [0.0, 0.0, 1.0, 0.0]
+
+depth:
+  frame_id: "camera_depth_optical_frame"
+  width: 640
+  height: 480
+  encoding: "16UC1"
+  depth_scale_m_per_unit: 0.001
+  distortion_model: "plumb_bob"
+  D: [0.0, 0.0, 0.0, 0.0, 0.0]
+  K:
+    - [384.85308837890625, 0.0, 318.1461181640625]
+    - [0.0, 384.85308837890625, 238.6004638671875]
+    - [0.0, 0.0, 1.0]
+
+aligned_depth_to_color:
+  frame_id: "camera_color_optical_frame"
+  width: 640
+  height: 480
+  encoding: "16UC1"
+  depth_scale_m_per_unit: 0.001
+  note: "Aligned in software to color optical frame; shares color K/P matrices."

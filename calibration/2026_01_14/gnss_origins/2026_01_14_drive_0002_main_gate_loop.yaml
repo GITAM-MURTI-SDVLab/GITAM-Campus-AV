@@ -1,0 +1,24 @@
+antenna_offset:
+  x: 0.0
+  y: -0.775
+  z: 0.0
+antenna_origin:
+  altitude: 917.7793148514854
+  latitude: 13.286232200848215
+  longitude: 77.59582966223581
+baselink_origin:
+  altitude: 917.7793148514854
+  latitude: 13.286239063882459
+  longitude: 77.5958282289102
+map_name: Buggy2
+orientation:
+  quaternion:
+    w: -0.9949151755887746
+    x: -0.0006052060815196057
+    y: -6.126274755926949e-05
+    z: -0.10071456377124531
+  yaw: 0.20177125927178136
+samples_collected:
+  fix_count: 101
+  heading_count: 101
+timestamp: 1768380756.701686

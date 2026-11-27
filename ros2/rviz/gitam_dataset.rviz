@@ -1,0 +1,39 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: Velodyne VLP-16
+      Size (Pixels): 2
+      Topic:
+        Value: /velodyne_points
+    - Class: rviz_default_plugins/Odometry
+      Enabled: true
+      Name: RTK-GNSS Odometry
+      Topic:
+        Value: /gnss/odometry/base_link
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: RealSense RGB
+      Topic:
+        Value: /camera/color/image_raw
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: RealSense Aligned Depth
+      Topic:
+        Value: /camera/aligned_depth_to_color/image_raw
+  Global Options:
+    Background Color: 24; 27; 34
+    Fixed Frame: gnss_origin
+    Frame Rate: 30
+  Name: root

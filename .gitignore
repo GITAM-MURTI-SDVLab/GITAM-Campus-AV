@@ -1,0 +1,32 @@
+# Local large sensor payloads & staging (published to Hugging Face, not GitHub)
+data_staging/
+data/
+*.db3
+*.mcap
+*.bag
+*.tar.gz
+*.tar.zst
+*.zip
+
+# C/C++ build artifacts
+c_api/build/
+c_api/gitam-api
+c_api/*.o
+*.a
+*.so
+
+# Python build / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

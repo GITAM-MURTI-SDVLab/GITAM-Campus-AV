@@ -1,0 +1,285 @@
+{
+  "dataset_name": "gitam-campus-dataset",
+  "version": "1.0.0",
+  "institution": "GITAM University, Bengaluru (MURTI-SDV Lab)",
+  "license_code": "MIT",
+  "license_data": "CC-BY-4.0",
+  "layout_style": "kitti_raw_date_sessions_with_virtual_categories",
+  "virtual_categories": {
+    "odometry": {
+      "description": "Primary campus visual/LiDAR odometry and SLAM benchmarks with centimeter-level dual-antenna RTK-GNSS ground truth (Rig v2 co-located roof mount).",
+      "drives": [
+        "2026_01_14_drive_0001_sb_circles",
+        "2026_01_14_drive_0002_main_gate_loop"
+      ]
+    },
+    "calibration": {
+      "description": "Dedicated ground-plane pitch/roll and straight-motion yaw calibration sequence with RTK-GNSS reference.",
+      "drives": [
+        "2026_01_14_drive_0003_port_calib"
+      ]
+    },
+    "campus_raw": {
+      "description": "Unlabeled raw multi-sensor campus drives featuring alternate camera mounting, dual front bumper SICK LiDARs, base chassis IMU, and CAN vehicle speed/steering telemetry.",
+      "drives": [
+        "2025_09_14_drive_0001_campus_short",
+        "2025_09_14_drive_0002_campus_long"
+      ]
+    }
+  },
+  "sessions": {
+    "2025_09_14": {
+      "rig_version": "rig_v1_alt_cam",
+      "camera_mount": "Alternate vehicle mount (distinct perspective; not co-located atop roof Velodyne).",
+      "has_gnss_gt": false,
+      "has_tf": false,
+      "calibration_dir": "calibration/2025_09_14",
+      "sensors": [
+        "Intel RealSense D435i (RGB-D 640x480 @ 15Hz, Accel 101Hz, Gyro 200Hz)",
+        "Velodyne VLP-16 3D LiDAR (10Hz)",
+        "Dual Front Bumper SICK LiDARs (15Hz)",
+        "Base Chassis IMU (/imu/data @ 100Hz)",
+        "Vehicle CAN Speed (9.6Hz) & Steering Angle (20Hz)"
+      ]
+    },
+    "2026_01_14": {
+      "rig_version": "rig_v2_roof_colocated",
+      "camera_mount": "Co-located roof crossbar: Intel RealSense D435i directly atop Velodyne VLP-16 with CUAV C-RTK 2HP dual-antenna GNSS.",
+      "has_gnss_gt": true,
+      "has_tf": true,
+      "calibration_dir": "calibration/2026_01_14",
+      "sensors": [
+        "Intel RealSense D435i (RGB-D 640x480 @ 15Hz, Accel 101Hz, Gyro 200Hz, /tf_static)",
+        "Velodyne VLP-16 3D LiDAR (10Hz)",
+        "CUAV C-RTK 2HP Dual-Antenna RTK-GNSS (/gnss/fix, /gnss/heading, /gnss/odometry/base_link @ 10Hz)"
+      ]
+    }
+  },
+  "drives": [
+    {
+      "drive_id": "2026_01_14_drive_0001_sb_circles",
+      "session": "2026_01_14",
+      "category": "odometry",
+      "difficulty": "easy",
+      "paper_id": "Seq-G00",
+      "legacy_name": "Buggy1_sb_circles",
+      "rig_version": "rig_v2_roof_colocated",
+      "has_gnss_gt": true,
+      "tasks": [
+        "visual_odometry",
+        "rgbd_odometry",
+        "camera_slam",
+        "lidar_slam",
+        "vio"
+      ],
+      "scene_tags": [
+        "campus_loop",
+        "single_loop",
+        "paved",
+        "vegetation",
+        "varying_path_width"
+      ],
+      "start_time_ns": 1768380410823756521,
+      "end_time_ns": 1768380640786540940,
+      "start_time_ist": "2026-01-14T14:16:50+05:30",
+      "duration_s": 229.963,
+      "path_length_m": 452.67,
+      "camera_frames": 3447,
+      "velodyne_scans": 2280,
+      "gnss_poses": 2300,
+      "gnss_median_sigma_xy_m": [
+        0.0135,
+        0.0155
+      ],
+      "raw_db3_bytes": 30341689344,
+      "paths": {
+        "extracted": "2026_01_14/2026_01_14_drive_0001_sb_circles/extracted",
+        "ros2_mcap": "2026_01_14/2026_01_14_drive_0001_sb_circles/ros2_mcap",
+        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0001_sb_circles.yaml"
+      },
+      "packaged_extracted_bytes": 3157604321,
+      "packaged_mcap_bytes": 4293297660
+    },
+    {
+      "drive_id": "2026_01_14_drive_0002_main_gate_loop",
+      "session": "2026_01_14",
+      "category": "odometry",
+      "difficulty": "hard",
+      "paper_id": "Seq-G01",
+      "legacy_name": "Buggy2_sb_main_gate_circle",
+      "rig_version": "rig_v2_roof_colocated",
+      "has_gnss_gt": true,
+      "tasks": [
+        "visual_odometry",
+        "rgbd_odometry",
+        "camera_slam",
+        "lidar_slam",
+        "vio"
+      ],
+      "scene_tags": [
+        "campus_loop",
+        "multi_loop",
+        "intersecting_paths",
+        "paved",
+        "low_texture_segments",
+        "vegetation"
+      ],
+      "start_time_ns": 1768380798671686862,
+      "end_time_ns": 1768381180234454063,
+      "start_time_ist": "2026-01-14T14:23:18+05:30",
+      "duration_s": 381.563,
+      "path_length_m": 819.26,
+      "camera_frames": 5719,
+      "velodyne_scans": 3783,
+      "gnss_poses": 3815,
+      "gnss_median_sigma_xy_m": [
+        0.0094,
+        0.0129
+      ],
+      "raw_db3_bytes": 50175754240,
+      "paths": {
+        "extracted": "2026_01_14/2026_01_14_drive_0002_main_gate_loop/extracted",
+        "ros2_mcap": "2026_01_14/2026_01_14_drive_0002_main_gate_loop/ros2_mcap",
+        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0002_main_gate_loop.yaml"
+      },
+      "packaged_extracted_bytes": 5075537614,
+      "packaged_mcap_bytes": 6783527458
+    },
+    {
+      "drive_id": "2026_01_14_drive_0003_port_calib",
+      "session": "2026_01_14",
+      "category": "calibration",
+      "difficulty": null,
+      "paper_id": null,
+      "legacy_name": "Buggy3_sb_port_calib",
+      "rig_version": "rig_v2_roof_colocated",
+      "has_gnss_gt": true,
+      "tasks": [
+        "sensor_calibration",
+        "ground_plane_fitting",
+        "motion_extrinsics"
+      ],
+      "scene_tags": [
+        "straight_motion",
+        "flat_ground_plane",
+        "calibration"
+      ],
+      "start_time_ns": 1768381351146127421,
+      "end_time_ns": 1768381440680561830,
+      "start_time_ist": "2026-01-14T14:32:31+05:30",
+      "duration_s": 89.534,
+      "path_length_m": 42.26,
+      "camera_frames": 1341,
+      "velodyne_scans": 888,
+      "gnss_poses": 896,
+      "gnss_median_sigma_xy_m": [
+        0.0194,
+        0.0261
+      ],
+      "raw_db3_bytes": 11773472768,
+      "paths": {
+        "extracted": "2026_01_14/2026_01_14_drive_0003_port_calib/extracted",
+        "ros2_mcap": "2026_01_14/2026_01_14_drive_0003_port_calib/ros2_mcap",
+        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0003_port_calib.yaml"
+      },
+      "packaged_extracted_bytes": 1217459257,
+      "packaged_mcap_bytes": 1728215790
+    },
+    {
+      "drive_id": "2025_09_14_drive_0001_campus_short",
+      "session": "2025_09_14",
+      "category": "campus_raw",
+      "difficulty": null,
+      "paper_id": null,
+      "legacy_name": "small_simple_data_1",
+      "rig_version": "rig_v1_alt_cam",
+      "has_gnss_gt": false,
+      "tasks": [
+        "raw_multiview",
+        "lidar_perception",
+        "wheel_imu_odometry",
+        "vehicle_telemetry"
+      ],
+      "scene_tags": [
+        "campus_drive",
+        "alt_camera_view",
+        "unlabeled",
+        "can_telemetry",
+        "front_sick_lidar"
+      ],
+      "start_time_ns": 1757848087864549810,
+      "end_time_ns": 1757848129986738156,
+      "start_time_ist": "2025-09-14T16:38:07+05:30",
+      "duration_s": 42.122,
+      "path_length_m": null,
+      "camera_frames": 631,
+      "velodyne_scans": 417,
+      "gnss_poses": 0,
+      "speed_range_mps": [
+        0.468,
+        6.192
+      ],
+      "steer_range_deg": [
+        -28.1,
+        20.4
+      ],
+      "raw_db3_bytes": 5434970112,
+      "paths": {
+        "extracted": "2025_09_14/2025_09_14_drive_0001_campus_short/extracted",
+        "ros2_mcap": "2025_09_14/2025_09_14_drive_0001_campus_short/ros2_mcap"
+      },
+      "packaged_extracted_bytes": 579829006,
+      "packaged_mcap_bytes": 726693245
+    },
+    {
+      "drive_id": "2025_09_14_drive_0002_campus_long",
+      "session": "2025_09_14",
+      "category": "campus_raw",
+      "difficulty": null,
+      "paper_id": null,
+      "legacy_name": "big_ros_files",
+      "rig_version": "rig_v1_alt_cam",
+      "has_gnss_gt": false,
+      "tasks": [
+        "raw_multiview",
+        "lidar_perception",
+        "wheel_imu_odometry",
+        "vehicle_telemetry"
+      ],
+      "scene_tags": [
+        "campus_drive",
+        "long_sequence",
+        "alt_camera_view",
+        "unlabeled",
+        "can_telemetry",
+        "front_sick_lidar"
+      ],
+      "start_time_ns": 1757850609153218182,
+      "end_time_ns": 1757851389668231028,
+      "start_time_ist": "2025-09-14T17:20:09+05:30",
+      "duration_s": 780.515,
+      "path_length_m": null,
+      "camera_frames": 11698,
+      "velodyne_scans": 7739,
+      "gnss_poses": 0,
+      "speed_range_mps": [
+        0.0,
+        6.3
+      ],
+      "steer_range_deg": [
+        -30.2,
+        31.3
+      ],
+      "raw_db3_bytes": 101609316352,
+      "paths": {
+        "extracted": "2025_09_14/2025_09_14_drive_0002_campus_long/extracted",
+        "ros2_mcap": "2025_09_14/2025_09_14_drive_0002_campus_long/ros2_mcap"
+      },
+      "packaged_extracted_bytes": 10760648331,
+      "packaged_mcap_bytes": 13701205850
+    }
+  ],
+  "total_raw_db3_bytes": 199335202816,
+  "total_packaged_extracted_bytes": 20791078529,
+  "total_packaged_mcap_bytes": 27232940003
+}

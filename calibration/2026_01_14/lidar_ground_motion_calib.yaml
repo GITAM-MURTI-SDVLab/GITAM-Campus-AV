@@ -1,0 +1,31 @@
+# Session 2026_01_14 (Rig v2) — Ground-Plane & Motion Extrinsic Orientation Calibration
+# Derived from sequence 2026_01_14_drive_0003_port_calib (legacy: Buggy3_sb_port_calib)
+session: "2026_01_14"
+rig_version: "rig_v2_roof_colocated"
+calibration_sequence: "2026_01_14_drive_0003_port_calib"
+calibration_status: "partial_orientation_calibrated"
+
+lidar_to_ground_vehicle_orientation:
+  method: "2D ground-plane RANSAC fitting (roll & pitch) + straight-line vehicle motion alignment (yaw)"
+  euler_deg:
+    roll: -1.0674
+    pitch: -14.2954
+    yaw: -156.1835
+  euler_rad:
+    roll: -0.01862964
+    pitch: -0.24950179
+    yaw: -2.72591632
+  reference_images:
+    - "docs/assets/calib_lidar_ground_pitch.jpg"
+    - "docs/assets/calib_lidar_yaw_motion.jpg"
+
+gnss_dual_antenna:
+  sensor: "CUAV C-RTK 2HP"
+  antenna_offset_m: {x: 0.0, y: -0.775, z: 0.0}
+  note: "Recorded in per-drive GNSS origin YAML files under gnss_origins/."
+
+physical_colocation_notes:
+  - "Intel RealSense D435i is mounted directly atop the Velodyne VLP-16 on the roof aluminum crossbar (near-zero lateral offset; vertical separation ~0.06–0.08 m)."
+  - "CUAV C-RTK 2HP receiver sits directly behind the RealSense D435i on top of the Velodyne mount, with dual antennas at the ends of the crossbar."
+  - "Exact 6-DoF camera-to-LiDAR and camera-to-GNSS rigid extrinsics are NOT yet target-calibrated; researchers may run single-sensor odometry or perform custom hand-eye / targetless calibration using 2026_01_14_drive_0003_port_calib."
+  - "For trajectory evaluation against GNSS ground truth without scale distortion, use rigid starting-point alignment (implemented in gitam_dataset.alignment)."

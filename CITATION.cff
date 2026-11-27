@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: "GITAM Campus Dataset: Multi-Sensor Autonomous Vehicle Dataset for Campus Odometry, SLAM, and Perception"
+message: "If you use this dataset or software in your research, please cite the paper and dataset below."
+type: dataset
+authors:
+  - family-names: "K S"
+    given-names: "Thippeswamy"
+    affiliation: "GITAM University, Bengaluru, India"
+    email: "tshivare@gitam.in"
+  - family-names: "Kumar"
+    given-names: "N Sai Pranay"
+    affiliation: "GITAM University & Virya Autonomous Technologies, Bengaluru, India"
+    email: "sainagella2811@gmail.com"
+  - family-names: "Pagala"
+    given-names: "Prithvi Sekhar"
+    affiliation: "GITAM University, Bengaluru, India"
+    email: "ppagala@gitam.edu"
+keywords:
+  - autonomous-vehicles
+  - visual-odometry
+  - lidar-slam
+  - ros2
+  - campus-dataset
+  - rtk-gnss
+  - realsense-d435i
+  - velodyne-vlp16
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms"
+  authors:
+    - family-names: "Kumar"
+      given-names: "N Sai Pranay"
+    - family-names: "K S"
+      given-names: "Thippeswamy"
+    - family-names: "Pagala"
+      given-names: "Prithvi Sekhar"
+  year: 2026
+  conference:
+    name: "IEEE DISCOVER"
