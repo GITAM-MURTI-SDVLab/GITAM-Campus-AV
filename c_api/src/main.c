@@ -10,7 +10,7 @@
 
 static void print_usage(const char *prog) {
     fprintf(stderr,
-        "gitam-api — Pure C11 Explorer & Topic Exporter for gitam-campus-dataset\n\n"
+        "gitam-campus-api — Pure C11 Explorer & Topic Exporter for GITAM-Campus-AV (GITAM MURTI-SDV Lab)\n\n"
         "Usage:\n"
         "  %s list <dataset_root> [--category <cat>] [--session <YYYY_MM_DD>]\n"
         "  %s categories <dataset_root>\n"

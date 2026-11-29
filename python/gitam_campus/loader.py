@@ -1,4 +1,4 @@
-"""Unified Python loader for gitam-campus-dataset (KITTI-Raw date sessions + virtual categories)."""
+"""Unified Python loader for GITAM-Campus-AV (date-indexed sessions + category tags)."""
 
 from __future__ import annotations
 
@@ -18,15 +18,15 @@ class DriveSample:
     index: int
     timestamp_ns: int
     time_s: float
-    rgb: Optional[np.ndarray] = None           # (H, W, 3) uint8
+    rgb: Optional[np.ndarray] = None           # (H, W, 3) uint8 RGB
     depth: Optional[np.ndarray] = None         # (H, W) uint16 mm (aligned to RGB)
     depth_raw: Optional[np.ndarray] = None     # (H, W) uint16 mm (native depth frame)
     velodyne: Optional[np.ndarray] = None      # (N, 4) float32 [x, y, z, intensity]
-    gt_pose: Optional[np.ndarray] = None       # (4, 4) float64 KITTI camera-frame pose
+    gt_pose: Optional[np.ndarray] = None       # (4, 4) float64 optical-frame SE(3) pose
 
 
-class GitamDrive:
-    """Random-access reader for a single extracted drive folder."""
+class GitamCampusDrive:
+    """Random-access reader for a single extracted GITAM-Campus-AV drive folder."""
 
     def __init__(self, extracted_dir: Path, load_velodyne: bool = True, load_depth_raw: bool = False):
         self.root = Path(extracted_dir)
@@ -41,7 +41,7 @@ class GitamDrive:
         self.times_s: np.ndarray = self._load_times()
         self.timestamps_ns: np.ndarray = self._load_timestamps_ns()
         self.velodyne_ts_ns: np.ndarray = self._load_modality_ts(self.root / "velodyne" / "timestamps_ns.csv")
-        self.gt_poses: Optional[np.ndarray] = self._load_kitti_poses()
+        self.gt_poses: Optional[np.ndarray] = self._load_se3_poses()
 
     def _load_times(self) -> np.ndarray:
         p = self.root / "times.txt"
@@ -53,26 +53,18 @@ class GitamDrive:
         p = self.root / "timestamps_ns.csv"
         if not p.exists():
             return np.array([], dtype=np.int64)
-        vals = []
         with p.open("r", newline="") as f:
-            r = csv.DictReader(f)
-            for row in r:
-                vals.append(int(row["timestamp_ns"]))
-        return np.asarray(vals, dtype=np.int64)
+            return np.asarray([int(row["timestamp_ns"]) for row in csv.DictReader(f)], dtype=np.int64)
 
     @staticmethod
     def _load_modality_ts(csv_path: Path) -> np.ndarray:
         if not csv_path.exists():
             return np.array([], dtype=np.int64)
-        vals = []
         with csv_path.open("r", newline="") as f:
-            r = csv.DictReader(f)
-            for row in r:
-                vals.append(int(row["timestamp_ns"]))
-        return np.asarray(vals, dtype=np.int64)
+            return np.asarray([int(row["timestamp_ns"]) for row in csv.DictReader(f)], dtype=np.int64)
 
-    def _load_kitti_poses(self) -> Optional[np.ndarray]:
-        p = self.root / "ground_truth" / "poses_kitti.txt"
+    def _load_se3_poses(self) -> Optional[np.ndarray]:
+        p = self.root / "ground_truth" / "poses_se3.txt"
         if not p.exists():
             return None
         raw = np.loadtxt(p, dtype=np.float64)
@@ -138,8 +130,8 @@ class GitamDrive:
             return list(csv.DictReader(f))
 
 
-class GitamDataset:
-    """Top-level dataset registry supporting KITTI-Raw dates and nuScenes-style virtual categories."""
+class GitamCampusDataset:
+    """Top-level dataset registry supporting date sessions and virtual category queries."""
 
     def __init__(self, root_dir: str | Path, manifest_path: Optional[str | Path] = None):
         self.root = Path(root_dir)
@@ -201,10 +193,10 @@ class GitamDataset:
             out.append(did)
         return out
 
-    def load_drive(self, drive_id: str, **kwargs: Any) -> GitamDrive:
+    def load_drive(self, drive_id: str, **kwargs: Any) -> GitamCampusDrive:
         if drive_id not in self.drives:
             raise KeyError(f"Drive '{drive_id}' not found. Available: {list(self.drives.keys())}")
         ext = self.drives[drive_id].get("extracted_dir")
         if not ext:
             raise FileNotFoundError(f"Extracted folder not present for '{drive_id}'")
-        return GitamDrive(Path(ext), **kwargs)
+        return GitamCampusDrive(Path(ext), **kwargs)

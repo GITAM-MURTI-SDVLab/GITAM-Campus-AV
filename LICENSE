@@ -29,7 +29,7 @@ SOFTWARE.
 ===============================================================================
 
 The accompanying sensor recordings, calibration assets, and ground-truth
-trajectories hosted on Hugging Face under `gitam-campus-dataset` are licensed
+trajectories hosted on Hugging Face under `SDVLab/GITAM-Campus-AV` are licensed
 under the Creative Commons Attribution 4.0 International License (CC-BY-4.0).
 See: https://creativecommons.org/licenses/by/4.0/
 

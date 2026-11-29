@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-title: "GITAM Campus Dataset: Multi-Sensor Autonomous Vehicle Dataset for Campus Odometry, SLAM, and Perception"
-message: "If you use this dataset or software in your research, please cite the paper and dataset below."
+title: "GITAM-Campus-AV: Multi-Sensor Autonomous Vehicle Dataset for Campus Odometry, SLAM, and Perception"
+message: "If you use GITAM-Campus-AV or its software tools in your research, please cite the paper and dataset below."
 type: dataset
+repository-code: "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV"
+url: "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV"
 authors:
   - family-names: "K S"
     given-names: "Thippeswamy"

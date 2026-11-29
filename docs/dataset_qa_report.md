@@ -1,8 +1,8 @@
 # Dataset Quality Assurance & Verification Report
 
-This report documents the automated verification performed across all 5 unique ROS 2 `.db3` recordings prior to KITTI folder extraction and zstd-MCAP repackaging.
+This report documents the automated verification performed across all 5 unique ROS 2 `.db3` recordings prior to standard folder extraction and zstd-MCAP repackaging.
 
-> **Duplicate Check:** In the raw downloads, `Buggy3_sb_port_calib-001.db3` and `Buggy3_sb_port_calib.db3` (both 11.77 GB) were confirmed identical via size and SHA-256 head/tail signatures (`d47591291e834348`). Only the single canonical copy is included.
+> **Duplicate Check:** In the raw recordings, `Buggy3_sb_port_calib-001.db3` and `Buggy3_sb_port_calib.db3` (both 11.77 GB) were confirmed identical via size and SHA-256 head/tail signatures (`d47591291e834348`). Only the single canonical copy is included.
 
 ---
 
@@ -43,7 +43,7 @@ All three `2026_01_14` drives logged continuous 10.0 Hz CUAV C-RTK 2HP fixes (`N
 
 ## 4. Packaged Archive Verification
 
-All five unique recordings were extracted to KITTI-compatible folders and repackaged to zstd-compressed ROS 2 Jazzy MCAP bags, then verified via `gitam-verify`, `ros2 bag info`, `c_api/tests/test_c_api.sh`, and `python/tests/test_sdk.py` (`all_ok: true`):
+All five unique recordings were extracted to standard structured folders (archived as `extracted.tar` for Hugging Face distribution) and repackaged to zstd-compressed ROS 2 Jazzy MCAP bags, then verified via `gitam-campus-verify`, `ros2 bag info`, `c_api/tests/test_c_api.sh`, and `python/tests/test_sdk.py` (`all_ok: true`):
 
 | Drive ID | Raw `.db3` | Repacked `ros2_mcap/` | Extracted `extracted/` | Combined Staged |
 | :--- | :---: | :---: | :---: | :---: |
@@ -54,4 +54,4 @@ All five unique recordings were extracted to KITTI-compatible folders and repack
 | `2025_09_14_drive_0002_campus_long` | 101.61 GB | 13.70 GB | 10.76 GB | 24.46 GB |
 | **Total (All 5 Drives)** | **199.34 GB** | **27.23 GB** | **20.79 GB** | **48.02 GB** |
 
-Exact SHA-256 checksums are recorded in `data_staging/checksums.sha256` and sizes are indexed in `manifest.json`.
+Exact SHA-256 checksums are recorded in `checksums.sha256` and sizes are indexed in `manifest.json`.

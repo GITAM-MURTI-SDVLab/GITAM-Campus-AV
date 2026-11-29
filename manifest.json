@@ -1,10 +1,12 @@
 {
-  "dataset_name": "gitam-campus-dataset",
+  "dataset_name": "GITAM-Campus-AV",
   "version": "1.0.0",
   "institution": "GITAM University, Bengaluru (MURTI-SDV Lab)",
+  "github_repo": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+  "huggingface_repo": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV",
   "license_code": "MIT",
   "license_data": "CC-BY-4.0",
-  "layout_style": "kitti_raw_date_sessions_with_virtual_categories",
+  "layout_style": "date_sessions_with_category_tags",
   "virtual_categories": {
     "odometry": {
       "description": "Primary campus visual/LiDAR odometry and SLAM benchmarks with centimeter-level dual-antenna RTK-GNSS ground truth (Rig v2 co-located roof mount).",
@@ -95,7 +97,8 @@
       "paths": {
         "extracted": "2026_01_14/2026_01_14_drive_0001_sb_circles/extracted",
         "ros2_mcap": "2026_01_14/2026_01_14_drive_0001_sb_circles/ros2_mcap",
-        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0001_sb_circles.yaml"
+        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0001_sb_circles.yaml",
+        "extracted_tar": "2026_01_14/2026_01_14_drive_0001_sb_circles/extracted.tar"
       },
       "packaged_extracted_bytes": 3157604321,
       "packaged_mcap_bytes": 4293297660
@@ -140,7 +143,8 @@
       "paths": {
         "extracted": "2026_01_14/2026_01_14_drive_0002_main_gate_loop/extracted",
         "ros2_mcap": "2026_01_14/2026_01_14_drive_0002_main_gate_loop/ros2_mcap",
-        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0002_main_gate_loop.yaml"
+        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0002_main_gate_loop.yaml",
+        "extracted_tar": "2026_01_14/2026_01_14_drive_0002_main_gate_loop/extracted.tar"
       },
       "packaged_extracted_bytes": 5075537614,
       "packaged_mcap_bytes": 6783527458
@@ -180,7 +184,8 @@
       "paths": {
         "extracted": "2026_01_14/2026_01_14_drive_0003_port_calib/extracted",
         "ros2_mcap": "2026_01_14/2026_01_14_drive_0003_port_calib/ros2_mcap",
-        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0003_port_calib.yaml"
+        "gnss_origin_yaml": "calibration/2026_01_14/gnss_origins/2026_01_14_drive_0003_port_calib.yaml",
+        "extracted_tar": "2026_01_14/2026_01_14_drive_0003_port_calib/extracted.tar"
       },
       "packaged_extracted_bytes": 1217459257,
       "packaged_mcap_bytes": 1728215790
@@ -226,7 +231,8 @@
       "raw_db3_bytes": 5434970112,
       "paths": {
         "extracted": "2025_09_14/2025_09_14_drive_0001_campus_short/extracted",
-        "ros2_mcap": "2025_09_14/2025_09_14_drive_0001_campus_short/ros2_mcap"
+        "ros2_mcap": "2025_09_14/2025_09_14_drive_0001_campus_short/ros2_mcap",
+        "extracted_tar": "2025_09_14/2025_09_14_drive_0001_campus_short/extracted.tar"
       },
       "packaged_extracted_bytes": 579829006,
       "packaged_mcap_bytes": 726693245
@@ -273,7 +279,8 @@
       "raw_db3_bytes": 101609316352,
       "paths": {
         "extracted": "2025_09_14/2025_09_14_drive_0002_campus_long/extracted",
-        "ros2_mcap": "2025_09_14/2025_09_14_drive_0002_campus_long/ros2_mcap"
+        "ros2_mcap": "2025_09_14/2025_09_14_drive_0002_campus_long/ros2_mcap",
+        "extracted_tar": "2025_09_14/2025_09_14_drive_0002_campus_long/extracted.tar"
       },
       "packaged_extracted_bytes": 10760648331,
       "packaged_mcap_bytes": 13701205850

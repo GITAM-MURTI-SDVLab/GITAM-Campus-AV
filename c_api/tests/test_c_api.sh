@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Integration test suite for pure C11 gitam-api (CLI + HTTP JSON API + .db3 + .mcap + extracted folders)
+# Integration test suite for pure C11 gitam-campus-api (CLI + HTTP JSON API + .db3 + .mcap + extracted folders)
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN="${ROOT}/build/gitam-api"
+BIN="${ROOT}/build/gitam-campus-api"
 STAGING="${1:-${ROOT}/../data_staging}"
 PORT="${2:-18089}"
 
 if [[ ! -x "${BIN}" ]]; then
-  echo "Building gitam-api..."
+  echo "Building gitam-campus-api..."
   cmake -S "${ROOT}" -B "${ROOT}/build" && cmake --build "${ROOT}/build" -j
 fi
 

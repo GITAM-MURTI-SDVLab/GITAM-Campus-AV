@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# End-to-end local staging script for gitam-campus-dataset:
-# Extracts KITTI-compatible folders + repacks zstd-compressed ROS 2 MCAP bags
-# for all 5 canonical drives into data_staging/ (ready for Hugging Face upload).
+# End-to-end local staging script for GITAM-Campus-AV:
+# Extracts standard drive folders, packs extracted.tar for Hugging Face, and
+# repacks zstd-compressed ROS 2 MCAP bags for all 5 canonical drives into data_staging/.
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STAGING="${REPO_ROOT}/data_staging"
@@ -36,7 +36,7 @@ for job in "${JOBS[@]}"; do
   if [[ ! -f "${out_base}/extracted/metadata.json" ]]; then
     extra=()
     [[ -n "${paper_id}" ]] && extra+=(--paper-id "${paper_id}")
-    python3 -m gitam_dataset.extract_kitti \
+    python3 -m gitam_campus.extract_drive \
       --db3 "${db3}" \
       --out "${out_base}/extracted" \
       --drive-id "${drive_id}" \
@@ -49,8 +49,13 @@ for job in "${JOBS[@]}"; do
     echo "  -> extracted/ already exists, skipping."
   fi
 
+  if [[ ! -f "${out_base}/extracted.tar" ]]; then
+    echo "  -> packing extracted.tar ..."
+    tar -cf "${out_base}/extracted.tar" -C "${out_base}" extracted
+  fi
+
   if [[ ! -f "${out_base}/ros2_mcap/metadata.yaml" ]]; then
-    python3 -m gitam_dataset.repack_mcap \
+    python3 -m gitam_campus.repack_mcap \
       --db3 "${db3}" \
       --out "${out_base}/ros2_mcap"
   else
@@ -59,8 +64,8 @@ for job in "${JOBS[@]}"; do
 done
 
 echo "=== Verifying staged dataset ==="
-python3 -m gitam_dataset.verify_dataset --root "${STAGING}"
+python3 -m gitam_campus.verify_dataset --root "${STAGING}"
 
-echo "=== Computing SHA-256 checksums for MCAP & metadata files ==="
-(cd "${STAGING}" && find . -type f \( -name '*.mcap' -o -name 'metadata.yaml' -o -name 'metadata.json' -o -name 'manifest.json' \) | sort | xargs sha256sum > checksums.sha256)
+echo "=== Computing SHA-256 checksums for MCAP, tarballs, and metadata ==="
+(cd "${STAGING}" && find . -type f \( -name '*.mcap' -o -name 'extracted.tar' -o -name 'metadata.yaml' -o -name 'manifest.json' \) | sort | xargs sha256sum > checksums.sha256)
 echo "Done! Staged dataset ready at ${STAGING}"

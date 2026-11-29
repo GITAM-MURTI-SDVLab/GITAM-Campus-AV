@@ -134,14 +134,14 @@ static void handle_request(int fd, const DatasetIndex *idx, const char *path_raw
         if (stat(web_path, &st) == 0) {
             send_file(fd, web_path, "text/html; charset=utf-8");
         } else {
-            const char *fb = "<html><body><h1>gitam-campus-dataset C11 API</h1><p>Use <code>/api/sequences</code></p></body></html>";
+            const char *fb = "<html><body><h1>GITAM-Campus-AV C11 API</h1><p>Use <code>/api/sequences</code></p></body></html>";
             send_response(fd, 200, "OK", "text/html", NULL, fb, strlen(fb));
         }
         return;
     }
 
     if (strcmp(path, "/api/health") == 0) {
-        const char *ok = "{\"status\":\"ok\",\"engine\":\"gitam-api-c11\"}";
+        const char *ok = "{\"status\":\"ok\",\"engine\":\"gitam-campus-api-c11\"}";
         send_response(fd, 200, "OK", "application/json", NULL, ok, strlen(ok));
         return;
     }
@@ -358,7 +358,7 @@ int http_server_run(const char *dataset_root, const char *bind_addr, int port) {
     signal(SIGINT, handle_sig);
     signal(SIGTERM, handle_sig);
 
-    printf("gitam-api (C11) serving %zu sequences from '%s' at http://%s:%d\n",
+    printf("gitam-campus-api (C11) serving %zu sequences from '%s' at http://%s:%d\n",
            idx.count, dataset_root, bind_addr, port);
     fflush(stdout);
 

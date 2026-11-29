@@ -1,7 +1,7 @@
 # Sensor Suite & Vehicle Platform
 
 ## Vehicle Platform
-All recordings in `gitam-campus-dataset` were collected on the **GITAM University Bengaluru (MURTI-SDV Lab)** autonomous electric campus buggy (Maini platform), equipped with an **NVIDIA Jetson Xavier NX** (6-core Carmel CPU, 384-core Volta GPU, 8 GB LPDDR4x RAM, Ubuntu 20.04 aarch64) for onboard sensor interfacing and data recording.
+All recordings in **GITAM-Campus-AV** were collected on the **GITAM University Bengaluru (MURTI-SDV Lab)** autonomous electric campus buggy (Maini platform), equipped with an **NVIDIA Jetson Xavier NX** (6-core Carmel CPU, 384-core Volta GPU, 8 GB LPDDR4x RAM, Ubuntu 20.04 aarch64) for onboard sensor interfacing and data recording.
 
 ![GITAM Autonomous Campus Buggy](assets/buggy_overview.jpg)
 

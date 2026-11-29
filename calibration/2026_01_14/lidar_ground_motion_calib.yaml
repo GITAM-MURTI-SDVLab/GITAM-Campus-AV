@@ -28,4 +28,4 @@ physical_colocation_notes:
   - "Intel RealSense D435i is mounted directly atop the Velodyne VLP-16 on the roof aluminum crossbar (near-zero lateral offset; vertical separation ~0.06–0.08 m)."
   - "CUAV C-RTK 2HP receiver sits directly behind the RealSense D435i on top of the Velodyne mount, with dual antennas at the ends of the crossbar."
   - "Exact 6-DoF camera-to-LiDAR and camera-to-GNSS rigid extrinsics are NOT yet target-calibrated; researchers may run single-sensor odometry or perform custom hand-eye / targetless calibration using 2026_01_14_drive_0003_port_calib."
-  - "For trajectory evaluation against GNSS ground truth without scale distortion, use rigid starting-point alignment (implemented in gitam_dataset.alignment)."
+  - "For trajectory evaluation against GNSS ground truth without scale distortion, use rigid starting-point alignment (implemented in gitam_campus.alignment)."

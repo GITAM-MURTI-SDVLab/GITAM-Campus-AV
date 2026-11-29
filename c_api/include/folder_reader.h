@@ -4,7 +4,7 @@
 #include "json_buf.h"
 #include <stddef.h>
 
-/* Check whether `dir` looks like an extracted KITTI-compatible drive folder. */
+/* Check whether `dir` is an extracted GITAM-Campus-AV drive folder. */
 int folder_is_extracted_drive(const char *dir);
 
 /* Emit JSON summary of all available modalities/topics inside an extracted folder. */

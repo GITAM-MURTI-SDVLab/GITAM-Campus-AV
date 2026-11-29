@@ -26,7 +26,7 @@ typedef struct {
 
 void index_free(DatasetIndex *idx);
 
-/* Scan root_dir for KITTI-Raw date sessions (YYYY_MM_DD/<drive_id>/{extracted,ros2_mcap})
+/* Scan root_dir for date-indexed sessions (YYYY_MM_DD/<drive_id>/{extracted,ros2_mcap})
  * as well as standalone .db3/.mcap files. Returns 0 on success. */
 int index_scan(const char *root_dir, DatasetIndex *out);
 

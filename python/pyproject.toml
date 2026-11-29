@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "gitam-dataset"
+name = "gitam-campus"
 version = "1.0.0"
-description = "Python SDK, extractors, ROS 2 MCAP repackers, and trajectory evaluation tools for gitam-campus-dataset"
+description = "Python SDK, ROS 2 extractors, MCAP repackers, and trajectory evaluation tools for GITAM-Campus-AV (GITAM MURTI-SDV Lab)"
 readme = "../README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
@@ -20,11 +20,11 @@ download = ["huggingface_hub>=0.24"]
 viz = ["matplotlib>=3.7", "opencv-python-headless>=4.8"]
 
 [project.scripts]
-gitam-extract = "gitam_dataset.extract_kitti:main"
-gitam-repack = "gitam_dataset.repack_mcap:main"
-gitam-download = "gitam_dataset.downloader:main"
-gitam-eval = "gitam_dataset.alignment:main"
-gitam-verify = "gitam_dataset.verify_dataset:main"
+gitam-campus-extract = "gitam_campus.extract_drive:main"
+gitam-campus-repack = "gitam_campus.repack_mcap:main"
+gitam-campus-download = "gitam_campus.downloader:main"
+gitam-campus-eval = "gitam_campus.alignment:main"
+gitam-campus-verify = "gitam_campus.verify_dataset:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

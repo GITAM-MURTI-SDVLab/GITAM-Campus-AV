@@ -1,4 +1,4 @@
-"""Automated verification and QA audit utility for staged extracted folders and ROS 2 bags."""
+"""Automated verification and QA audit utility for staged GITAM-Campus-AV drives."""
 
 from __future__ import annotations
 
@@ -44,14 +44,14 @@ def verify_extracted_drive(ext_dir: Path) -> Dict[str, object]:
             errors.append(f"missing {req}")
 
     if meta.get("has_gnss_gt"):
-        for req in ("ground_truth/poses_kitti.txt", "ground_truth/poses_tum.txt", "ground_truth/gnss_fix.csv"):
+        for req in ("ground_truth/poses_se3.txt", "ground_truth/poses_enu.txt", "ground_truth/gnss_fix.csv"):
             if not (ext_dir / req).exists():
                 errors.append(f"missing {req}")
-        kitti_p = ext_dir / "ground_truth" / "poses_kitti.txt"
-        if kitti_p.exists():
-            pose_lines = sum(1 for _ in kitti_p.open())
+        se3_p = ext_dir / "ground_truth" / "poses_se3.txt"
+        if se3_p.exists():
+            pose_lines = sum(1 for _ in se3_p.open())
             if pose_lines != rgb_n:
-                errors.append(f"poses_kitti lines ({pose_lines}) != rgb frames ({rgb_n})")
+                errors.append(f"poses_se3 lines ({pose_lines}) != rgb frames ({rgb_n})")
 
     return {
         "drive_id": meta.get("drive_id", ext_dir.parent.name),
@@ -75,9 +75,12 @@ def verify_staging_root(staging_root: Path) -> Dict[str, object]:
                 continue
             ext_dir = drive_dir / "extracted"
             mcap_dir = drive_dir / "ros2_mcap"
+            tar_p = drive_dir / "extracted.tar"
             entry: Dict[str, object] = {"session": session_dir.name, "drive_id": drive_dir.name}
             if ext_dir.exists():
                 entry["extracted"] = verify_extracted_drive(ext_dir)
+            if tar_p.exists():
+                entry["extracted_tar"] = {"ok": tar_p.stat().st_size > 0, "bytes": tar_p.stat().st_size}
             if mcap_dir.exists():
                 mcaps = list(mcap_dir.glob("*.mcap"))
                 entry["ros2_mcap"] = {
@@ -87,14 +90,16 @@ def verify_staging_root(staging_root: Path) -> Dict[str, object]:
                 }
             results.append(entry)
     all_ok = all(
-        r.get("extracted", {}).get("ok", True) and r.get("ros2_mcap", {}).get("ok", True)
+        r.get("extracted", {}).get("ok", True)
+        and r.get("extracted_tar", {}).get("ok", True)
+        and r.get("ros2_mcap", {}).get("ok", True)
         for r in results
     )
     return {"all_ok": all_ok, "drives": results}
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify staged gitam-campus-dataset drives.")
+    ap = argparse.ArgumentParser(description="Verify staged GITAM-Campus-AV drives.")
     ap.add_argument("--root", required=True, type=Path)
     args = ap.parse_args()
     rep = verify_staging_root(args.root)

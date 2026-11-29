@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish an extracted KITTI-compatible gitam-campus-dataset folder onto live ROS 2 Jazzy topics."""
+"""Publish an extracted GITAM-Campus-AV drive folder onto live ROS 2 Jazzy topics."""
 
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ class ExtractedFolderPublisher(Node):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Publish extracted GITAM folder onto ROS 2 topics.")
+    ap = argparse.ArgumentParser(description="Publish extracted GITAM-Campus-AV folder onto ROS 2 topics.")
     ap.add_argument("--extracted", required=True, type=Path)
     ap.add_argument("--rate", type=float, default=15.0)
     args = ap.parse_args()

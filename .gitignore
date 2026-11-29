@@ -4,13 +4,14 @@ data/
 *.db3
 *.mcap
 *.bag
+*.tar
 *.tar.gz
 *.tar.zst
 *.zip
 
 # C/C++ build artifacts
 c_api/build/
-c_api/gitam-api
+c_api/gitam-campus-api
 c_api/*.o
 *.a
 *.so

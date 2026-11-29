@@ -1,4 +1,4 @@
-"""Verification tests for gitam_dataset Python SDK, loader, and trajectory alignment."""
+"""Verification tests for gitam_campus Python SDK, loader, and trajectory alignment."""
 
 from __future__ import annotations
 
@@ -11,18 +11,16 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "python"))
 
-from gitam_dataset import GitamDataset, evaluate_trajectory
+from gitam_campus import GitamCampusDataset, evaluate_trajectory
 
 
 def test_alignment_math() -> None:
-    # Build synthetic ground-truth circular trajectory
     n = 120
     angles = np.linspace(0, 2 * math.pi, n)
     gt = np.repeat(np.eye(4)[None, :, :], n, axis=0)
     gt[:, 0, 3] = 30.0 * np.cos(angles)
     gt[:, 2, 3] = 30.0 * np.sin(angles)
 
-    # Apply a known rigid rotation + translation (start-point yaw offset)
     theta = math.radians(37.0)
     T_off = np.eye(4)
     T_off[:3, :3] = [[math.cos(theta), 0, math.sin(theta)], [0, 1, 0], [-math.sin(theta), 0, math.cos(theta)]]
@@ -35,7 +33,6 @@ def test_alignment_math() -> None:
     m_se3 = evaluate_trajectory(est_rigid, gt, mode="se3")
     assert m_se3["ate_rmse_m"] < 1e-6 and m_se3["scale_factor"] == 1.0, m_se3
 
-    # Apply monocular scale factor 0.42
     est_scaled = est_rigid.copy()
     est_scaled[:, :3, 3] *= 0.42
     m_sim3 = evaluate_trajectory(est_scaled, gt, mode="sim3")
@@ -44,7 +41,7 @@ def test_alignment_math() -> None:
 
 
 def test_staged_dataset(staging_dir: Path) -> None:
-    ds = GitamDataset(staging_dir)
+    ds = GitamCampusDataset(staging_dir)
     drives = ds.list_drives()
     assert len(drives) > 0, f"No staged drives found in {staging_dir}"
     print(f"[test_sdk] discovered {len(drives)} staged drive(s): {drives}")

@@ -1,10 +1,4 @@
-"""Repackage ROS 2 SQLite3 (.db3) bags into zstd-compressed ROS 2 MCAP bags.
-
-Streams raw serialized CDR blobs directly from SQLite3 into rosbag2_py SequentialWriter
-with MCAP + zstd_fast compression (zero deserialize/re-serialize overhead!), preserving
-all native sensor, depth, IMU, LiDAR, GNSS, TF, and CAN topics while excluding the
-bloated derived /camera/depth/color/points topic by default.
-"""
+"""Repackage ROS 2 SQLite3 (.db3) bags into zstd-compressed ROS 2 MCAP bags."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
-"""Streaming ROS 2 SQLite3 (.db3) -> KITTI-compatible + extended folder extractor.
+"""Streaming ROS 2 SQLite3 (.db3) -> GITAM-Campus-AV standard folder extractor.
 
 Runs in constant memory even on 100+ GB bags by streaming SQLite rows and writing
-PNG images, float32 .bin point clouds, CSV sensor logs, and synchronized KITTI/TUM
-ground-truth poses on the fly.
+PNG images, float32 .bin point clouds, CSV sensor logs, and synchronized SE(3) / ENU
+ground-truth pose files on the fly.
 """
 
 from __future__ import annotations
@@ -12,7 +12,6 @@ import csv
 import json
 import math
 import sqlite3
-import struct
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -62,7 +61,7 @@ def pc2_to_xyzi(msg) -> np.ndarray:
     return np.ascontiguousarray(xyzi, dtype=np.float32)
 
 
-def write_kitti_calib(out_dir: Path, color_info: dict, depth_info: dict, meta: dict) -> None:
+def write_calib_files(out_dir: Path, color_info: dict, depth_info: dict, meta: dict) -> None:
     p_mat = color_info.get("P", [606.224, 0, 313.1816, 0, 0, 605.9651, 253.4065, 0, 0, 0, 1, 0])
     p_str = " ".join(f"{v:.12e}" for v in p_mat)
     tr_eye = " ".join(f"{v:.12e}" for v in [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0])
@@ -80,7 +79,7 @@ def write_kitti_calib(out_dir: Path, color_info: dict, depth_info: dict, meta: d
         "rig_version": meta.get("rig_version"),
         "color": color_info,
         "depth": depth_info,
-        "note": "Tr in calib.txt is identity placeholder; see session calibration/ YAMLs for measured angles and caveats.",
+        "note": "Tr in calib.txt is an identity placeholder; see session calibration/ YAMLs for measured orientation offsets and notes.",
     }
     (out_dir / "calib.yaml").write_text(yaml.safe_dump(calib_yaml, sort_keys=False))
 
@@ -90,16 +89,13 @@ def generate_synced_poses(
     cam_ts_ns: List[int],
     odom_rows: List[Tuple[int, float, float, float, float, float, float, float]],
 ) -> None:
-    """Match each camera frame to nearest RTK-GNSS odometry pose and export KITTI & TUM formats."""
+    """Match each camera frame to nearest RTK-GNSS pose and export SE(3) optical and ENU quaternion poses."""
     if not cam_ts_ns or not odom_rows:
         return
     gt_dir = out_dir / "ground_truth"
     gt_dir.mkdir(parents=True, exist_ok=True)
 
     odom_ts = np.array([r[0] for r in odom_rows], dtype=np.int64)
-    # Build SE(3) in ENU frame, then map ENU->KITTI camera convention relative to first pose
-    # ENU: +X East, +Y North, +Z Up  |  KITTI cam: +X right, +Y down, +Z forward
-    # Rigid basis change R_enu_to_cam maps vehicle frame aligned to initial pose into KITTI cam frame
     first = odom_rows[0]
     R0 = quat_to_rotmat(first[4], first[5], first[6], first[7])
     t0 = np.array([first[1], first[2], first[3]], dtype=np.float64)
@@ -107,7 +103,7 @@ def generate_synced_poses(
     T0_inv[:3, :3] = R0.T
     T0_inv[:3, 3] = -R0.T @ t0
 
-    # Vehicle body (+X forward, +Y left, +Z up) -> KITTI optical (+X right, +Y down, +Z forward)
+    # Vehicle body (+X forward, +Y left, +Z up) -> optical camera (+X right, +Y down, +Z forward)
     R_body_to_cam = np.array([
         [0.0, -1.0, 0.0],
         [0.0,  0.0, -1.0],
@@ -118,8 +114,8 @@ def generate_synced_poses(
     C_inv = np.eye(4, dtype=np.float64)
     C_inv[:3, :3] = R_body_to_cam.T
 
-    kitti_lines: List[str] = []
-    tum_lines: List[str] = []
+    se3_lines: List[str] = []
+    enu_lines: List[str] = []
     for cts in cam_ts_ns:
         pos = int(np.searchsorted(odom_ts, cts))
         if pos == 0:
@@ -129,18 +125,18 @@ def generate_synced_poses(
         else:
             oi = pos if abs(odom_ts[pos] - cts) < abs(odom_ts[pos - 1] - cts) else pos - 1
         _, x, y, z, qx, qy, qz, qw = odom_rows[oi]
-        tum_lines.append(f"{cts / 1e9:.9f} {x:.6f} {y:.6f} {z:.6f} {qx:.6f} {qy:.6f} {qz:.6f} {qw:.6f}")
+        enu_lines.append(f"{cts / 1e9:.9f} {x:.6f} {y:.6f} {z:.6f} {qx:.6f} {qy:.6f} {qz:.6f} {qw:.6f}")
 
         T = np.eye(4, dtype=np.float64)
         T[:3, :3] = quat_to_rotmat(qx, qy, qz, qw)
         T[:3, 3] = [x, y, z]
         T_rel_body = T0_inv @ T
-        T_kitti = C @ T_rel_body @ C_inv
-        vals = T_kitti[:3, :4].reshape(-1)
-        kitti_lines.append(" ".join(f"{v:.9e}" for v in vals))
+        T_cam = C @ T_rel_body @ C_inv
+        vals = T_cam[:3, :4].reshape(-1)
+        se3_lines.append(" ".join(f"{v:.9e}" for v in vals))
 
-    (gt_dir / "poses_tum.txt").write_text("\n".join(tum_lines) + "\n")
-    (gt_dir / "poses_kitti.txt").write_text("\n".join(kitti_lines) + "\n")
+    (gt_dir / "poses_enu.txt").write_text("\n".join(enu_lines) + "\n")
+    (gt_dir / "poses_se3.txt").write_text("\n".join(se3_lines) + "\n")
 
 
 def extract_db3(
@@ -175,7 +171,6 @@ def extract_db3(
     has_sick = "/frontLeft/cloud" in topic_names
     has_base_imu = "/imu/data" in topic_names
 
-    # Open CSV writers lazily/upfront based on available topics
     files_to_close = []
 
     def open_csv(rel: str, header: List[str]):
@@ -209,7 +204,6 @@ def extract_db3(
         w_sick_l = open_csv("sick_lidar/front_left/timestamps_ns.csv", ["scan_index", "timestamp_ns", "num_points"])
         w_sick_r = open_csv("sick_lidar/front_right/timestamps_ns.csv", ["scan_index", "timestamp_ns", "num_points"])
 
-    # Exclude /camera/depth/color/points from SQL scan directly for massive I/O speedup
     wanted_ids = [tid for tid, (name, _) in id_to_topic.items() if name != "/camera/depth/color/points"]
     placeholders = ",".join("?" for _ in wanted_ids)
     sql = f"SELECT topic_id, timestamp, data FROM messages WHERE topic_id IN ({placeholders}) ORDER BY timestamp ASC"
@@ -365,7 +359,6 @@ def extract_db3(
             fp.close()
         conn.close()
 
-    # Write times.txt (KITTI relative seconds)
     if cam_ts_ns:
         t0 = cam_ts_ns[0]
         (out_dir / "times.txt").write_text("\n".join(f"{(t - t0) / 1e9:.6f}" for t in cam_ts_ns) + "\n")
@@ -385,13 +378,13 @@ def extract_db3(
         "start_time_ns": cam_ts_ns[0] if cam_ts_ns else 0,
         "counts": {k: v for k, v in counts.items() if v > 0},
     }
-    write_kitti_calib(out_dir, color_info, depth_info, meta)
+    write_calib_files(out_dir, color_info, depth_info, meta)
     (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
     return counts
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Extract ROS 2 .db3 bag into KITTI-compatible + extended folders.")
+    ap = argparse.ArgumentParser(description="Extract ROS 2 .db3 bag into GITAM-Campus-AV standard drive folders.")
     ap.add_argument("--db3", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--drive-id", required=True)
@@ -406,7 +399,7 @@ def main() -> None:
         args.db3, args.out, args.drive_id, args.session, args.category,
         args.rig_version, args.paper_id, args.legacy_name, args.max_frames,
     )
-    print(f"[extract_kitti] {args.drive_id} complete: {json.dumps(counts)}")
+    print(f"[extract_drive] {args.drive_id} complete: {json.dumps(counts)}")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
-"""Trajectory alignment & odometry evaluation suite for gitam-campus-dataset.
+"""Trajectory alignment & odometry evaluation suite for GITAM-Campus-AV.
 
 Supports:
   - start_point : Rigid origin-only alignment (no scaling; aligns initial pose / starting heading)
   - se3         : 6-DoF Orthogonal Procrustes / Umeyama (rigid rotation + translation, scale = 1.0)
   - sim3        : 7-DoF Umeyama similarity transform (rotation + translation + global scale)
 
-Metrics: ATE RMSE (m), RPE_trans (m), RPE_rot (deg), KITTI t_rel (%), r_rel (deg/100m), Drift (%).
+Metrics: ATE RMSE (m), RPE_trans (m), RPE_rot (deg), sub-trajectory t_rel (%), r_rel (deg/100m), Drift (%).
 """
 
 from __future__ import annotations
@@ -19,7 +19,8 @@ from typing import Dict, Tuple
 import numpy as np
 
 
-def load_kitti_poses(path: str | Path) -> np.ndarray:
+def load_se3_poses(path: str | Path) -> np.ndarray:
+    """Load row-major 3x4 SE(3) rigid pose matrices (12 floats per line)."""
     raw = np.loadtxt(path, dtype=np.float64)
     if raw.ndim == 1:
         raw = raw[None, :]
@@ -28,7 +29,8 @@ def load_kitti_poses(path: str | Path) -> np.ndarray:
     return poses
 
 
-def load_tum_poses(path: str | Path) -> Tuple[np.ndarray, np.ndarray]:
+def load_enu_poses(path: str | Path) -> Tuple[np.ndarray, np.ndarray]:
+    """Load timestamped quaternion poses (timestamp_s x y z qx qy qz qw)."""
     raw = np.loadtxt(path, dtype=np.float64)
     if raw.ndim == 1:
         raw = raw[None, :]
@@ -60,8 +62,8 @@ def align_umeyama(
     est_poses: np.ndarray, gt_poses: np.ndarray, with_scale: bool = False
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, float]:
     """Umeyama alignment: 6-DoF SE(3) if with_scale=False, 7-DoF Sim(3) if with_scale=True."""
-    X = est_poses[:, :3, 3]  # (N, 3)
-    Y = gt_poses[:, :3, 3]   # (N, 3)
+    X = est_poses[:, :3, 3]
+    Y = gt_poses[:, :3, 3]
     mu_x = X.mean(axis=0)
     mu_y = Y.mean(axis=0)
     Xc = X - mu_x
@@ -87,8 +89,7 @@ def align_umeyama(
 
 
 def _rot_angle_deg(R: np.ndarray) -> float:
-    c = (np.trace(R) - 1.0) * 0.5
-    c = float(np.clip(c, -1.0, 1.0))
+    c = float(np.clip((np.trace(R) - 1.0) * 0.5, -1.0, 1.0))
     return math.degrees(math.acos(c))
 
 
@@ -111,7 +112,6 @@ def evaluate_trajectory(
     t_err = np.linalg.norm(aligned[:, :3, 3] - gt[:, :3, 3], axis=1)
     ate_rmse = float(np.sqrt(np.mean(t_err ** 2)))
 
-    # Step-to-step RPE
     rpe_t_list, rpe_r_list = [], []
     for i in range(n - 1):
         d_gt = np.linalg.inv(gt[i]) @ gt[i + 1]
@@ -120,7 +120,6 @@ def evaluate_trajectory(
         rpe_t_list.append(float(np.linalg.norm(err[:3, 3])))
         rpe_r_list.append(_rot_angle_deg(err[:3, :3]))
 
-    # Path length & KITTI sub-segment t_rel / r_rel
     dists = np.zeros(n, dtype=np.float64)
     for i in range(1, n):
         dists[i] = dists[i - 1] + float(np.linalg.norm(gt[i, :3, 3] - gt[i - 1, :3, 3]))
@@ -160,12 +159,12 @@ def evaluate_trajectory(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Evaluate odometry trajectory against GITAM ground truth.")
-    ap.add_argument("--est", required=True, type=Path, help="Estimated trajectory (.txt KITTI format)")
-    ap.add_argument("--gt", required=True, type=Path, help="Ground-truth trajectory (.txt KITTI format)")
+    ap = argparse.ArgumentParser(description="Evaluate odometry trajectory against GITAM-Campus-AV ground truth.")
+    ap.add_argument("--est", required=True, type=Path, help="Estimated trajectory (poses_se3.txt format: 12 floats/line)")
+    ap.add_argument("--gt", required=True, type=Path, help="Ground-truth trajectory (poses_se3.txt format: 12 floats/line)")
     ap.add_argument("--mode", choices=["start_point", "se3", "sim3"], default="start_point")
     args = ap.parse_args()
-    metrics = evaluate_trajectory(load_kitti_poses(args.est), load_kitti_poses(args.gt), mode=args.mode)
+    metrics = evaluate_trajectory(load_se3_poses(args.est), load_se3_poses(args.gt), mode=args.mode)
     print(json.dumps(metrics, indent=2))
 
 

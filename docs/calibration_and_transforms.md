@@ -1,7 +1,7 @@
 # Calibration & Coordinate Transforms
 
 ## Transparency Statement (Ongoing University Research)
-`gitam-campus-dataset` is an open research release from GITAM University Bengaluru. While **camera intrinsics**, **RealSense internal TF trees**, **GNSS dual-antenna lever-arm offsets**, and **LiDAR ground-plane/motion orientation** are verified and provided, **full 6-DoF target-based cross-sensor extrinsics (`velodyne ↔ camera_link ↔ gnss_base_link`) are intentionally marked as partial/open** so researchers can either:
+**GITAM-Campus-AV** is an open research release from GITAM University Bengaluru (MURTI-SDV Lab). While **camera intrinsics**, **RealSense internal TF trees**, **GNSS dual-antenna lever-arm offsets**, and **LiDAR ground-plane/motion orientation** are verified and provided, **full 6-DoF target-based cross-sensor extrinsics (`velodyne ↔ camera_link ↔ gnss_base_link`) are intentionally marked as partial/open** so researchers can either:
 1. Evaluate single-sensor odometry/SLAM (Monocular VO, RGB-D VO, LiDAR SLAM, Visual-Inertial Odometry) directly with trajectory alignment, or
 2. Perform their own custom targetless or motion-based extrinsic calibration using the dedicated calibration drive (`2026_01_14_drive_0003_port_calib`).
 
