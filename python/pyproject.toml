@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "gitam-campus"
 version = "1.0.0"
 description = "Python SDK, ROS 2 extractors, MCAP repackers, and trajectory evaluation tools for GITAM-Campus-AV (GITAM MURTI-SDV Lab)"
-readme = "../README.md"
+readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
