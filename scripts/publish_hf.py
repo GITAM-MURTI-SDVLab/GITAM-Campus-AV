@@ -23,6 +23,7 @@ def main() -> None:
     ap.add_argument("--staging", type=Path, default=Path("data_staging"))
     ap.add_argument("--repo", default=DEFAULT_REPO, help=f"Target HF dataset repo ID (default: {DEFAULT_REPO})")
     ap.add_argument("--private", action="store_true", help="Create repo as private")
+    ap.add_argument("--create-pr", action="store_true", help="Open a Hugging Face Pull Request instead of committing directly to main")
     ap.add_argument("--execute", action="store_true", help="Actually upload (omit for dry-run summary)")
     args = ap.parse_args()
 
@@ -53,12 +54,22 @@ def main() -> None:
 
     api = HfApi()
     api.create_repo(repo_id=args.repo, repo_type="dataset", private=args.private, exist_ok=True)
-    api.upload_large_folder(
-        repo_id=args.repo,
-        repo_type="dataset",
-        folder_path=str(args.staging),
-        ignore_patterns=["**/extracted/**", "**/extracted"],
-    )
+    if args.create_pr:
+        api.upload_folder(
+            repo_id=args.repo,
+            repo_type="dataset",
+            folder_path=str(args.staging),
+            ignore_patterns=["**/extracted/**", "**/extracted"],
+            create_pr=True,
+            commit_message="Upload staged GITAM-Campus-AV dataset update via PR",
+        )
+    else:
+        api.upload_large_folder(
+            repo_id=args.repo,
+            repo_type="dataset",
+            folder_path=str(args.staging),
+            ignore_patterns=["**/extracted/**", "**/extracted"],
+        )
     print(f"[publish_hf] Upload complete -> https://huggingface.co/datasets/{args.repo}")
 
 

@@ -1,0 +1,12 @@
+# GITAM-Campus-AV Code Owners (GITAM University MURTI-SDV Lab)
+# Every Pull Request — from internal org members or external contributors —
+# requires at least one approving review from a maintainer below.
+
+* @thippeswammy @Sai-Pranay @ppagala @prithvisekhar
+
+# Core governance, manifest, and calibration require maintainer approval
+/.github/ @thippeswammy @Sai-Pranay @ppagala @prithvisekhar
+/manifest.json @thippeswammy @Sai-Pranay @ppagala @prithvisekhar
+/calibration/ @thippeswammy @Sai-Pranay @ppagala @prithvisekhar
+/c_api/ @thippeswammy @Sai-Pranay
+/python/ @thippeswammy @Sai-Pranay
