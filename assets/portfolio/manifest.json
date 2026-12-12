@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "owner": "GITAM-MURTI-SDVLab",
+  "repo": "GITAM-Campus-AV",
+  "updatedAt": "2026-12-12T14:46:36Z",
+  "items": [
+    {
+      "type": "video",
+      "src": "ros_bag_gitam_timelapse.mp4",
+      "poster": "ros_bag_gitam_timelapse.poster.webp",
+      "title": "GITAM-Campus-AV: Synchronized RGB-D, LiDAR & Point Cloud Playback (2\u00d7)",
+      "width": 1280,
+      "height": 720,
+      "duration": 52.77,
+      "hasAudio": false,
+      "speedFactor": 2,
+      "fullAsset": "ros_bag_gitam_full_1x.mp4",
+      "fullDuration": 105.5,
+      "fullSizeBytes": 14615066,
+      "fullUrl": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/releases/download/portfolio-media/ros_bag_gitam_full_1x.mp4"
+    },
+    {
+      "type": "image",
+      "src": "rviz_multisensor_preview.webp",
+      "title": "RViz Multi-Sensor Capture: Camera, Depth & Velodyne VLP-16",
+      "width": 1400,
+      "height": 788,
+      "fit": "contain"
+    },
+    {
+      "type": "image",
+      "repoPath": "docs/assets/buggy_overview.jpg",
+      "title": "GITAM Autonomous Ground Vehicle & Multi-Sensor Rig",
+      "width": 4160,
+      "height": 2508
+    }
+  ]
+}
