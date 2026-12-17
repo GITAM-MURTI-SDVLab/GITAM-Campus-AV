@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "GITAM-MURTI-SDVLab",
   "repo": "GITAM-Campus-AV",
-  "updatedAt": "2026-12-12T14:46:36Z",
+  "updatedAt": "2026-12-17T18:58:09Z",
   "items": [
     {
       "type": "video",
@@ -10,13 +10,13 @@
       "poster": "ros_bag_gitam_timelapse.poster.webp",
       "title": "GITAM-Campus-AV: Synchronized RGB-D, LiDAR & Point Cloud Playback (2\u00d7)",
       "width": 1280,
-      "height": 720,
-      "duration": 52.77,
+      "height": 710,
+      "duration": 15.0,
       "hasAudio": false,
       "speedFactor": 2,
       "fullAsset": "ros_bag_gitam_full_1x.mp4",
-      "fullDuration": 105.5,
-      "fullSizeBytes": 14615066,
+      "fullDuration": 30.0,
+      "fullSizeBytes": 4636486,
       "fullUrl": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/releases/download/portfolio-media/ros_bag_gitam_full_1x.mp4"
     },
     {
@@ -24,7 +24,7 @@
       "src": "rviz_multisensor_preview.webp",
       "title": "RViz Multi-Sensor Capture: Camera, Depth & Velodyne VLP-16",
       "width": 1400,
-      "height": 788,
+      "height": 770,
       "fit": "contain"
     },
     {
